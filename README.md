@@ -57,4 +57,6 @@ AI and automation developers, technology companies, data center operators, resea
 
 We welcome thoughtful feedback, research discussions and conversations with potential development and pilot partners.
 
+**Contact / feedback:** [Open a GitHub discussion or issue](https://github.com/esentalsvoidrun-ui/-MQC-Aegis-Public/issues/new).
+
 For now, this repository is intentionally limited to public-facing material and a safe demonstration. No credentials, production data or private implementation code belong here.
