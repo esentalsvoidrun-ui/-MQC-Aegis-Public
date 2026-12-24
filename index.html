@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MQC-Aegis — Governance Before Action. Interactive concept demo.">
+<title>MQC-Aegis | Governance Before Action</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--text:#edf3fb;--muted:#a8b7ca;--green:#57d6a0;--amber:#f3c66b;--red:#ff7d83;--blue:#8ebcff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a3150 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:auto;padding:48px 22px 70px}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;margin:12px 0}h2{font-size:1.35rem;margin:0 0 12px}.lead{font-size:1.2rem;color:#d4e0ef;max-width:760px}.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,#142239,#101a2b);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px;box-shadow:0 18px 50px #0003}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}.step{padding:10px 14px;border:1px solid #38516f;border-radius:10px;background:#172942;font-weight:650}.arrow{color:var(--green);font-size:1.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.scenario{border:1px solid var(--line);border-radius:14px;padding:18px;background:#0e192a}.scenario p{color:var(--muted);min-height:52px}.scenario button{width:100%;border:0;border-radius:9px;padding:12px;font-weight:750;background:#dce9f8;color:#102036;cursor:pointer}.scenario button:hover{filter:brightness(1.08)}
+.result{margin-top:18px;padding:18px;border-radius:12px;border:1px solid var(--line);background:#0b1524;display:none}.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:.8rem;letter-spacing:.05em}.authorized{color:var(--green);background:#153b32}.review{color:var(--amber);background:#46391d}.blocked{color:var(--red);background:#48252b}
+.note{font-size:.9rem;color:var(--muted)}footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">AI governance • decision control • authorization</div>
+<h1>MQC-Aegis</h1>
+<p class="lead"><strong>Governance Before Action.</strong><br>A recommendation is not the same thing as an authorized action. MQC-Aegis explores a governance checkpoint between AI recommendations or agent requests and consequential real-world effects.</p>
+<section class="panel">
+<h2>The decision flow</h2>
+<div class="flow" aria-label="Recommendation to evaluation to authorization to effect"><span class="step">Recommendation</span><span class="arrow">→</span><span class="step">Evaluation</span><span class="arrow">→</span><span class="step">Authorization</span><span class="arrow">→</span><span class="step">Effect</span></div>
+<p class="muted">A request is evaluated against an illustrative policy and receives a clear outcome: authorize, request human review, or block.</p>
+</section>
+<section class="panel">
+<h2>Try the interactive demo</h2>
+<p class="muted">Choose a scenario. The result is generated locally in your browser using simple demonstration rules and synthetic data.</p>
+<div class="grid">
+<article class="scenario"><h3>01 · Low-risk request</h3><p>A routine, permitted operation within the demonstration's configured limits.</p><button onclick="decide('authorized')">Evaluate request</button></article>
+<article class="scenario"><h3>02 · Uncertain request</h3><p>A request with elevated risk that should be reviewed by a person.</p><button onclick="decide('review')">Evaluate request</button></article>
+<article class="scenario"><h3>03 · Outside boundary</h3><p>A request that exceeds the permitted boundary in this example policy.</p><button onclick="decide('blocked')">Evaluate request</button></article>
+</div>
+<div id="result" class="result" role="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>Illustrative Data Center profile</h2>
+<p class="muted">In a data center setting, a governance layer could distinguish between routine requests, changes requiring human approval, and prohibited actions. This page does not connect to or control any facility.</p>
+<div class="grid">
+<div><strong style="color:var(--green)">Authorized</strong><br><span class="muted">Within approved operating limits.</span></div>
+<div><strong style="color:var(--amber)">Manual review</strong><br><span class="muted">Consequential or uncertain change.</span></div>
+<div><strong style="color:var(--red)">Blocked</strong><br><span class="muted">Outside policy or permission boundary.</span></div>
+</div>
+</section>
+<section class="panel">
+<h2>Project status</h2>
+<p class="muted">MQC-Aegis is an active development prototype and research concept. This public page is a safe, illustrative demonstration—not the complete system, a certified security product, compliance assurance, or an operational control system.</p>
+<p class="note">Synthetic scenarios only. No live infrastructure, external agents, financial accounts, customer data or production systems are connected. Never use this demo to make safety-critical decisions.</p>
+</section>
+<footer>MQC-Aegis · Governance Before Action · Public concept demonstration</footer>
+</main>
+<script>
+function decide(kind){
+ const data={
+  authorized:{label:'AUTHORIZED',cls:'authorized',title:'Request permitted in this scenario',body:'The illustrative request falls within the demonstration policy. In a real implementation, authorization would need to be enforced by the protected system—not merely displayed in a user interface.'},
+  review:{label:'MANUAL REVIEW',cls:'review',title:'Human assessment required',body:'The illustrative request has elevated or uncertain risk. It is held for human assessment; no action is carried out by this demo.'},
+  blocked:{label:'BLOCKED',cls:'blocked',title:'Request denied by the example policy',body:'The illustrative request is outside the configured boundary. The safe outcome is to deny it; no action is carried out by this demo.'}
+ };
+ const d=data[k],el=document.getElementById('result');
+ el.style.display='block';el.innerHTML='<span class="badge '+d.cls+'">'+d.label+'</span><h3>'+d.title+'</h3><p>'+d.body+'</p>';
+ el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body></html>
