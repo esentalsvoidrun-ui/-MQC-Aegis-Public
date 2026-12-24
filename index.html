@@ -59,7 +59,7 @@ function decide(kind){
   review:{label:'MANUAL REVIEW',cls:'review',title:'Human assessment required',body:'The illustrative request has elevated or uncertain risk. It is held for human assessment; no action is carried out by this demo.'},
   blocked:{label:'BLOCKED',cls:'blocked',title:'Request denied by the example policy',body:'The illustrative request is outside the configured boundary. The safe outcome is to deny it; no action is carried out by this demo.'}
  };
- const d=data[k],el=document.getElementById('result');
+ const d=data[kind],el=document.getElementById('result');
  el.style.display='block';el.innerHTML='<span class="badge '+d.cls+'">'+d.label+'</span><h3>'+d.title+'</h3><p>'+d.body+'</p>';
  el.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
